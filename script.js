@@ -123,3 +123,46 @@ if ("IntersectionObserver" in window) {
     box.replaceChildren(f);
   });
 })();
+
+(function(){
+  var c=document.getElementById('snow'),t=document.getElementById('snowtoggle');
+  if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var x=c.getContext('2d'),W,H,fl=[],on=true,dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(120,W/10));while(fl.length<n)fl.push(mk(true));fl.length=n;}
+  function mk(r){return{x:Math.random()*W,y:r?Math.random()*H:-10,r:1.5+Math.random()*3.5,s:.4+Math.random()*1.1,p:Math.random()*6.28,w:.01+Math.random()*.02}}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    if(on){x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(216,70,122,.35)';x.shadowBlur=4;
+      for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.p+=f.w;f.x+=Math.sin(f.p)*.6;
+        if(f.y>H+10||f.x<-10||f.x>W+10){fl[i]=mk(false);fl[i].x=Math.random()*W;continue}
+        x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill();}}
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize',size);size();draw();
+  t.addEventListener('click',function(){on=!on;t.setAttribute('aria-pressed',on);});
+})();
+
+(function(){
+  var g=document.getElementById('advent-grid'),card=document.getElementById('advent-card');
+  if(!g)return;
+  var D=[["snow","снег","It is snowing.","Идёт снег."],["winter","зима","I like winter.","Я люблю зиму."],["cold","холодный","It is cold today.","Сегодня холодно."],["hat","шапка","This is my hat.","Это моя шапка."],["scarf","шарф","I have a red scarf.","У меня красный шарф."],["gift","подарок","This gift is for you.","Этот подарок для тебя."],["tree","ёлка, дерево","The New Year tree is big.","Новогодняя ёлка большая."],["star","звезда","The star is on the tree.","Звезда на ёлке."],["candle","свеча","I see a candle.","Я вижу свечу."],["cookie","печенье","I like cookies.","Я люблю печенье."],["friend","друг","You are my friend.","Ты мой друг."],["family","семья","I love my family.","Я люблю свою семью."],["snowman","снеговик","We make a snowman.","Мы лепим снеговика."],["warm","тёплый","The tea is warm.","Чай тёплый."],["party","вечеринка","We have a party.","У нас вечеринка."],["Happy New Year!","С Новым годом!","Happy New Year, my friend!","С Новым годом, мой друг!"],["wish","желание","Make a wish!","Загадай желание!"],["sweet","сладкий","This cake is sweet.","Этот торт сладкий."],["Merry Christmas!","С Рождеством!","Merry Christmas to you!","С Рождеством тебя!"],["lights","огни, гирлянда","I see colorful lights.","Я вижу разноцветные огни."],["night","ночь","It is a long night.","Это долгая ночь."],["dance","танцевать","We dance together.","Мы танцуем вместе."],["Thank you!","Спасибо!","Thank you for the gift!","Спасибо за подарок!"],["See you next year!","До встречи в следующем году!","See you next year, friends!","До встречи в следующем году, друзья!"]];
+  var now=new Date(),today=now.getMonth()===11?now.getDate():(now.getMonth()===0?99:0);
+  var q=location.search.match(/advent=(\d+)/);if(q)today=+q[1];
+  if(now.getMonth()!==11&&!q)today=99;
+  D.forEach(function(d,i){
+    var n=i+1,b=document.createElement('button');
+    b.type='button';b.className='door';b.setAttribute('role','listitem');
+    b.innerHTML='<span>'+n+'</span>';
+    if(n>today){b.disabled=true;b.setAttribute('aria-label','Дверца '+n+' откроется '+n+' декабря');b.title='Откроется '+n+' декабря';}
+    else{b.setAttribute('aria-label','Открыть дверцу '+n);if(n===today)b.classList.add('is-today');
+      b.addEventListener('click',function(){
+        g.querySelectorAll('.is-open').forEach(function(e){e.classList.remove('is-open')});
+        b.classList.add('is-open');
+        card.innerHTML='<span class="advent__day">Дверца '+n+'</span><p class="advent__word">'+d[0]+'</p><p class="advent__tr">'+d[1]+'</p><p class="advent__ex">'+d[2]+'<em>'+d[3]+'</em></p><a class="btn advent__cta" href="#signup">Хочу больше: первое занятие бесплатно</a>';
+        card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');
+      });}
+    g.appendChild(b);
+  });
+  var cur=g.querySelector('.is-today');if(cur)cur.click();
+})();
