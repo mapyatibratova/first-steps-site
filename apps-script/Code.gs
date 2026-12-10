@@ -4,6 +4,7 @@
  */
 
 // Куда присылать уведомление о новой заявке. Оставьте пустую строку '', чтобы отключить.
+const SPREADSHEET_ID = '188eWL7nqWVSPPKwsBnO5O64aAeptsnLTZBL7I-0iXVA';
 const NOTIFY_EMAIL = 'mapyatibratova@gmail.com';
 const SHEET_NAME = 'Заявки';
 const HEADERS = ['Дата и время', 'Имя', 'Способ связи', 'Контакт', 'Цель обучения', 'Источник (UTM / ссылка)', 'Страница', 'Статус'];
@@ -32,7 +33,7 @@ function doPost(e) {
         subject: 'Новая заявка First Steps: ' + name,
         body: 'Имя: ' + name + '\nСпособ связи: ' + channel + '\nКонтакт: ' + contact +
               '\nЦель: ' + (goal || '—') + '\nИсточник: ' + (p.source || '—') +
-              '\n\nТаблица: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+              '\n\nТаблица: ' + SpreadsheetApp.openById(SPREADSHEET_ID).getUrl()
       });
     }
     return json_({ ok: true });
@@ -49,7 +50,7 @@ function doGet() {
 }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
