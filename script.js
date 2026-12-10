@@ -1,0 +1,74 @@
+// Адрес для приёма заявок. Пока пуст — форма работает в тестовом режиме и ничего не отправляет.
+// Чтобы получать заявки: создайте форму на formspree.io и вставьте адрес вида "https://formspree.io/f/xxxxxxxx".
+const FORM_ENDPOINT = "";
+
+// Меню
+const burger = document.getElementById("burger");
+const nav = document.getElementById("nav");
+burger.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+
+// Форма
+const form = document.getElementById("form");
+const contact = document.getElementById("contact");
+const contactLabel = document.getElementById("contact-label");
+const status = document.getElementById("status");
+const submit = document.getElementById("submit");
+
+const hints = {
+  "Telegram": ["Ваш Telegram", "@username"],
+  "WhatsApp": ["Ваш номер в WhatsApp", "+7 900 000-00-00"],
+  "Телефон": ["Ваш номер телефона", "+7 900 000-00-00"],
+  "E-mail": ["Ваш e-mail", "name@example.com"]
+};
+form.querySelectorAll('input[name="channel"]').forEach(r => r.addEventListener("change", () => {
+  const [l, p] = hints[r.value]; contactLabel.textContent = l; contact.placeholder = p;
+}));
+
+const setErr = (id, msg) => {
+  const el = document.getElementById(id + "-err"); el.textContent = msg;
+  const f = document.getElementById(id); if (f && f.closest(".field")) f.closest(".field").classList.toggle("invalid", !!msg);
+};
+
+function validate() {
+  let ok = true;
+  const name = form.name.value.trim();
+  const channel = form.channel.value;
+  const c = contact.value.trim();
+  setErr("name", ""); setErr("contact", ""); document.getElementById("agree-err").textContent = "";
+  if (name.length < 2) { setErr("name", "Напишите, пожалуйста, как к вам обращаться"); ok = false; }
+  if (channel === "Telegram" && !/^@?[A-Za-z0-9_]{4,32}$/.test(c)) { setErr("contact", "Проверьте, пожалуйста, имя в Telegram, например @username"); ok = false; }
+  if ((channel === "WhatsApp" || channel === "Телефон") && c.replace(/\D/g, "").length < 10) { setErr("contact", "Проверьте, пожалуйста, номер телефона"); ok = false; }
+  if (channel === "E-mail" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) { setErr("contact", "Проверьте, пожалуйста, адрес e-mail"); ok = false; }
+  if (!document.getElementById("agree").checked) { document.getElementById("agree-err").textContent = "Нужно согласие на обработку контактных данных"; ok = false; }
+  return ok;
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  status.className = "status"; status.textContent = "";
+  if (!validate()) return;
+  submit.disabled = true; const label = submit.textContent; submit.textContent = "Отправляем…";
+  const data = { name: form.name.value.trim(), channel: form.channel.value, contact: contact.value.trim(), goal: form.goal.value.trim(), source: location.search || "direct" };
+  try {
+    if (!FORM_ENDPOINT) {
+      await new Promise(r => setTimeout(r, 600));
+      status.className = "status warn";
+      status.textContent = "Тестовый режим: приём заявок ещё не подключён, данные никуда не отправлены.";
+    } else {
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error("bad status");
+      status.className = "status ok";
+      status.textContent = "✓ Заявка отправлена. Ссылка и инструкция придут на указанный контакт.";
+      form.reset();
+    }
+  } catch (err) {
+    status.className = "status bad";
+    status.textContent = "Не получилось отправить заявку. Попробуйте ещё раз чуть позже.";
+  } finally {
+    submit.disabled = false; submit.textContent = label;
+  }
+});

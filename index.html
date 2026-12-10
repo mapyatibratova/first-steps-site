@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Steps — английский для начинающих онлайн</title>
+<meta name="description" content="Онлайн-школа английского для начинающих. Два бесплатных вводных урока по 30 минут и личный мини-план. Без давления, с помощью с подключением.">
+<meta name="theme-color" content="#E85A8B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Спрайт котов и элементов -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cat" viewBox="0 0 200 200">
+      <path d="M150 150c28-6 38-34 22-52" fill="none" stroke="var(--fur)" stroke-width="16" stroke-linecap="round"/>
+      <ellipse cx="100" cy="150" rx="52" ry="42" fill="var(--fur)"/>
+      <ellipse cx="100" cy="158" rx="30" ry="30" fill="var(--belly)"/>
+      <ellipse cx="78" cy="188" rx="15" ry="9" fill="var(--fur)"/>
+      <ellipse cx="122" cy="188" rx="15" ry="9" fill="var(--fur)"/>
+      <path d="M48 62 52 18c0-4 4-6 8-3l34 22z" fill="var(--fur)" stroke="var(--fur)" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M152 62 148 18c0-4-4-6-8-3l-34 22z" fill="var(--fur)" stroke="var(--fur)" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M58 48 58 30l16 11z" fill="var(--ear)"/>
+      <path d="M142 48 142 30l-16 11z" fill="var(--ear)"/>
+      <ellipse cx="100" cy="86" rx="58" ry="50" fill="var(--fur)"/>
+      <ellipse cx="100" cy="102" rx="28" ry="20" fill="var(--belly)"/>
+      <circle cx="76" cy="82" r="6.5" fill="#3A2E33"/><circle cx="124" cy="82" r="6.5" fill="#3A2E33"/>
+      <circle cx="78" cy="79.5" r="2.2" fill="#fff"/><circle cx="126" cy="79.5" r="2.2" fill="#fff"/>
+      <ellipse cx="62" cy="100" rx="9" ry="6" fill="var(--cheek)" opacity=".75"/>
+      <ellipse cx="138" cy="100" rx="9" ry="6" fill="var(--cheek)" opacity=".75"/>
+      <path d="M94 95h12l-6 7z" fill="#E85A8B"/>
+      <path d="M100 102v4M100 106c-4 5-11 5-14 1M100 106c4 5 11 5 14 1" fill="none" stroke="#3A2E33" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="paw" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="31" rx="11" ry="9" fill="currentColor"/>
+      <ellipse cx="10" cy="19" rx="5" ry="6.5" fill="currentColor" transform="rotate(-20 10 19)"/>
+      <ellipse cx="20" cy="10" rx="5" ry="6.5" fill="currentColor" transform="rotate(-6 20 10)"/>
+      <ellipse cx="30" cy="10" rx="5" ry="6.5" fill="currentColor" transform="rotate(6 30 10)"/>
+      <ellipse cx="39" cy="19" rx="5" ry="6.5" fill="currentColor" transform="rotate(20 39 19)"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="header" id="top">
+  <div class="wrap header__in">
+    <a class="logo" href="#top" aria-label="First Steps — на главную">
+      <svg class="logo__paw" aria-hidden="true"><use href="#paw"/></svg>
+      <span>First Steps</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="#for-whom">Кому подойдёт</a>
+      <a href="#lessons">Как проходят уроки</a>
+      <a href="#prices">Тарифы</a>
+      <a href="#faq">Вопросы</a>
+      <a class="btn btn--sm" href="#signup">2 бесплатных урока</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="eyebrow">Английский для первых шагов</p>
+      <h1>Начните спокойно — без страха и давления</h1>
+      <p class="lead">Онлайн-школа английского для начинающих. Два бесплатных вводных урока и личный мини-план — вы просто знакомитесь с форматом и с нами.</p>
+      <div class="hero__cta">
+        <a class="btn btn--lg" href="#signup">Записаться на 2 бесплатных урока <svg class="ico"><use href="#paw"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="#lessons">Как проходят уроки</a>
+      </div>
+      <p class="note">Запись занимает 1–2 минуты</p>
+      <ul class="chips">
+        <li><svg class="ico"><use href="#check"/></svg>Помощь с подключением</li>
+        <li><svg class="ico"><use href="#check"/></svg>Понятный формат</li>
+        <li><svg class="ico"><use href="#check"/></svg>Без давления</li>
+      </ul>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="blob"></div>
+      <svg class="cat cat--big" style="--fur:#fff;--belly:#FCE7EF;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
+      <div class="bubble bubble--a">Hello!</div>
+      <div class="bubble bubble--b">Первый шаг — самый важный</div>
+      <svg class="trail t1"><use href="#paw"/></svg>
+      <svg class="trail t2"><use href="#paw"/></svg>
+      <svg class="trail t3"><use href="#paw"/></svg>
+      <svg class="trail t4"><use href="#paw"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ДЛЯ КОГО -->
+<section class="section" id="for-whom">
+  <div class="wrap">
+    <h2>Кому подойдёт First Steps</h2>
+    <p class="section__lead">Школа создана для тех, кто только начинает — или давно собирался, но откладывал.</p>
+    <div class="grid3">
+      <article class="card">
+        <div class="card__ico"><svg viewBox="0 0 48 48"><path d="M10 38V16l14-8 14 8v22M19 38V26h10v12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <h3>Начинаете с нуля</h3>
+        <p>Не знаете, с чего начать, или помните только школьные фразы. Подберём спокойный старт с вашего уровня.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 28c2 4 12 4 14 0M18 19v2M30 19v2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Боитесь начать</h3>
+        <p>Страшно говорить, ошибаться или включать камеру? Никто не будет оценивать или торопить. Камеру можно включить, когда будете готовы.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico"><svg viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="23" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 40h16M24 34v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Привыкли к очным занятиям</h3>
+        <p>Сомневаетесь, что онлайн — это удобно? Мы поможем подключиться и проведём первый урок так, чтобы он ощущался живым.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ОФФЕР -->
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="offer">
+      <svg class="cat cat--offer" aria-hidden="true" style="--fur:#CDBFC4;--belly:#F4ECEF;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
+      <div class="offer__body">
+        <p class="eyebrow eyebrow--light">Знакомство бесплатно</p>
+        <h2>2 бесплатных вводных урока и личный мини-план</h2>
+        <ul class="ticks">
+          <li><svg class="ico"><use href="#check"/></svg><span><b>2 занятия по 30 минут</b> — познакомимся, обсудим цели, попробуем говорить.</span></li>
+          <li><svg class="ico"><use href="#check"/></svg><span><b>Личный мини-план</b> на 4–8 занятий — понятный маршрут от первых шагов.</span></li>
+          <li><svg class="ico"><use href="#check"/></svg><span><b>Без обязательства покупки</b> — решение за вами, после обоих уроков.</span></li>
+        </ul>
+        <a class="btn btn--white btn--lg" href="#signup">Записаться на 2 бесплатных урока</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. КАК ПРОХОДЯТ УРОКИ -->
+<section class="section" id="lessons">
+  <div class="wrap">
+    <h2>Как проходят уроки</h2>
+    <p class="section__lead">Всё предсказуемо: вы заранее знаете, что будет на каждом шаге.</p>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__n">1</span>
+        <div>
+          <h3>Первый урок — знакомство</h3>
+          <p>30 минут. Расскажете о себе и о том, зачем вам английский. Мы определим стартовый уровень и вместе сформулируем цели. Без экзаменов и оценок.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step__n">2</span>
+        <div>
+          <h3>Второй урок — пробуем говорить</h3>
+          <p>30 минут. Первые простые фразы в безопасной обстановке. В конце вы получаете личный мини-план на 4–8 занятий.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step__n">3</span>
+        <div>
+          <h3>Вы решаете, что дальше</h3>
+          <p>Выбираете формат обучения или остаётесь при своём. Условия и цены — открыты заранее, давления нет.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="connect">
+      <svg class="cat cat--connect" aria-hidden="true" style="--fur:#F2C9A4;--belly:#FFF3E6;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
+      <div>
+        <h3>Как подключиться — три простых шага</h3>
+        <ol class="mini">
+          <li><b>1.</b> Получаете ссылку и короткую инструкцию после записи.</li>
+          <li><b>2.</b> Открываете ссылку в назначенное время — ничего устанавливать заранее не нужно.</li>
+          <li><b>3.</b> Включаете камеру по желанию. Если что-то не получится, подскажем.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ОТЛИЧИЯ -->
+<section class="section section--blush" id="why">
+  <div class="wrap">
+    <h2>Чем First Steps отличается</h2>
+    <p class="section__lead">Мы не соревнуемся в цене — мы заботимся о том, чтобы первый опыт получился хорошим.</p>
+    <div class="grid4">
+      <article class="card card--flat"><svg class="card__paw"><use href="#paw"/></svg><h3>Забота о новичке</h3><p>Спокойный онбординг: знакомимся, объясняем формат и не торопим.</p></article>
+      <article class="card card--flat"><svg class="card__paw"><use href="#paw"/></svg><h3>Понятный маршрут</h3><p>Единая система вместо набора случайных уроков: цель, план, домашние задания, обратная связь.</p></article>
+      <article class="card card--flat"><svg class="card__paw"><use href="#paw"/></svg><h3>Помощь с онлайном</h3><p>Подскажем, как подключиться, и поддержим, если вы раньше учились только очно.</p></article>
+      <article class="card card--flat"><svg class="card__paw"><use href="#paw"/></svg><h3>Прозрачные условия</h3><p>Цены и состав — на сайте. Правила переноса и возврата сообщаем до оплаты.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ТАРИФЫ -->
+<section class="section" id="prices">
+  <div class="wrap">
+    <h2>Тарифы</h2>
+    <p class="section__lead">Начните с бесплатных уроков, а затем выберите формат, который подойдёт вам.</p>
+
+    <div class="plan plan--free">
+      <svg class="cat cat--plan" aria-hidden="true" style="--fur:#F6B8CD;--belly:#FFF3F7;--ear:#fff;--cheek:#E85A8B"><use href="#cat"/></svg>
+      <div class="plan__body">
+        <span class="tag">Старт знакомства</span>
+        <h3>Два вводных урока</h3>
+        <p>2 занятия по 30 минут, обсуждение целей и план первых шагов.</p>
+      </div>
+      <div class="plan__side">
+        <div class="price">0 ₽</div>
+        <a class="btn" href="#signup">Записаться</a>
+      </div>
+    </div>
+
+    <h3 class="sub">Индивидуальные занятия</h3>
+    <div class="grid4 prices">
+      <article class="plan plan--card">
+        <h4>Разовое занятие</h4>
+        <div class="price">1 290 ₽</div>
+        <ul><li>1 урок, 60 минут</li><li>Диагностика уровня</li></ul>
+      </article>
+      <article class="plan plan--card">
+        <h4>Старт</h4>
+        <div class="price">5 950 ₽</div>
+        <ul><li>5 уроков по 60 минут</li><li>План и домашние задания</li><li>Обратная связь</li></ul>
+      </article>
+      <article class="plan plan--card">
+        <h4>Базовый</h4>
+        <div class="price">11 500 ₽</div>
+        <ul><li>10 уроков по 60 минут</li><li>План и домашние задания</li><li>Обратная связь</li></ul>
+      </article>
+      <article class="plan plan--card">
+        <h4>Интенсив</h4>
+        <div class="price">21 800 ₽</div>
+        <ul><li>20 уроков по 60 минут</li><li>План и домашние задания</li><li>Обратная связь</li></ul>
+      </article>
+    </div>
+
+    <h3 class="sub">Групповой формат</h3>
+    <div class="plan plan--group">
+      <svg class="cat cat--plan" aria-hidden="true" style="--fur:#F2C9A4;--belly:#FFF3E6;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
+      <div class="plan__body">
+        <h3>Курс «Первые шаги»</h3>
+        <p>8 групповых занятий по 60 минут, материалы и домашние задания.</p>
+      </div>
+      <div class="plan__side"><div class="price">7 900 ₽</div></div>
+    </div>
+
+    <div class="terms">
+      <h3>Условия коротко</h3>
+      <ul>
+        <li>Занятия проходят онлайн, ссылка приходит после записи.</li>
+        <li>Правила переноса занятий и возврата оплаты мы сообщаем письменно до оплаты.</li>
+        <li>Вы никому ничего не должны после вводных уроков: сначала знакомство, потом решение.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ЧТО БУДЕТ ПОСЛЕ ЗАПИСИ -->
+<section class="section section--blush">
+  <div class="wrap">
+    <h2>Что будет после записи</h2>
+    <p class="section__lead">Путь от заявки до первого урока — четыре понятных шага.</p>
+    <ol class="journey">
+      <li><svg class="ico"><use href="#paw"/></svg><h3>Заявка</h3><p>Оставляете имя и контакт — это 1–2 минуты.</p></li>
+      <li><svg class="ico"><use href="#paw"/></svg><h3>Ссылка</h3><p>Получаете ссылку на урок и инструкцию по подключению.</p></li>
+      <li><svg class="ico"><use href="#paw"/></svg><h3>Два урока</h3><p>Знакомитесь с форматом и пробуете говорить.</p></li>
+      <li><svg class="ico"><use href="#paw"/></svg><h3>Мини-план</h3><p>Получаете личный план и решаете, что делать дальше.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="section" id="faq">
+  <div class="wrap wrap--narrow">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Правда ли, что вводные уроки бесплатные?</summary><p>Да. Два вводных урока по 30 минут и личный мини-план бесплатны. Платить после них не обязательно.</p></details>
+      <details><summary>Я совсем не знаю английский. Мне сюда?</summary><p>Да, школа создана именно для начинающих. Мы начнём с вашего уровня и не будем торопить.</p></details>
+      <details><summary>Мне страшно говорить и ошибаться</summary><p>Ошибки на старте — норма. На уроках нет оценок и экзаменов, мы поддерживаем и объясняем спокойно.</p></details>
+      <details><summary>Что нужно для занятий? Я не уверен(а) в технике</summary><p>Достаточно телефона, планшета или компьютера с интернетом. После записи вы получите ссылку и короткую инструкцию, а если что-то не получится, мы поможем.</p></details>
+      <details><summary>Обязательно включать камеру?</summary><p>Нет, камеру можно включить, когда будете готовы.</p></details>
+      <details><summary>Можно перенести занятие?</summary><p>Правила переноса и возврата мы сообщаем письменно до оплаты, чтобы всё было прозрачно.</p></details>
+      <details><summary>Сколько стоит обучение?</summary><p>Цены указаны в разделе «Тарифы»: от 1 290 ₽ за разовое занятие, от 5 950 ₽ за пакет из 5 индивидуальных уроков и 7 900 ₽ за групповой курс.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ФИНАЛЬНЫЙ CTA + ФОРМА -->
+<section class="section final" id="signup">
+  <div class="wrap final__in">
+    <div class="final__text">
+      <svg class="cat cat--final" aria-hidden="true" style="--fur:#fff;--belly:#FCE7EF;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
+      <h2>Сделайте первый шаг</h2>
+      <p>Оставьте имя и контакт — пришлём ссылку на первый урок и инструкцию по подключению.</p>
+      <p class="note note--light">Запись занимает 1–2 минуты. Два урока бесплатны, без обязательства покупки.</p>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="name">Как вас зовут</label>
+        <input id="name" name="name" type="text" autocomplete="given-name" placeholder="Например, Анна" required>
+        <p class="err" id="name-err" role="alert"></p>
+      </div>
+      <fieldset class="field channels">
+        <legend>Как с вами связаться</legend>
+        <label class="radio"><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
+        <label class="radio"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+        <label class="radio"><input type="radio" name="channel" value="Телефон"><span>Телефон</span></label>
+        <label class="radio"><input type="radio" name="channel" value="E-mail"><span>E-mail</span></label>
+      </fieldset>
+      <div class="field">
+        <label for="contact" id="contact-label">Ваш Telegram</label>
+        <input id="contact" name="contact" type="text" placeholder="@username" required>
+        <p class="err" id="contact-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="goal">Зачем вам английский <span class="opt">(необязательно)</span></label>
+        <input id="goal" name="goal" type="text" placeholder="Работа, путешествия, для себя…">
+      </div>
+      <label class="agree"><input type="checkbox" id="agree" required><span>Согласен(на) на обработку контактных данных для связи по записи</span></label>
+      <p class="err" id="agree-err" role="alert"></p>
+      <button class="btn btn--lg btn--block" type="submit" id="submit">Записаться на 2 бесплатных урока</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <a class="logo logo--light" href="#top"><svg class="logo__paw" aria-hidden="true"><use href="#paw"/></svg><span>First Steps</span></a>
+    <p class="hand">твои первые шаги в английском</p>
+    <p class="legal">Информация на сайте не является публичной офертой. Итоговые условия, цены, правила переноса и возврата подтверждаются перед оплатой.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
