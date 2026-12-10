@@ -92,3 +92,13 @@ function buddyTick() {
   buddy.classList.toggle("show", !buddyClosed && scrollY > 600 && !nearForm);
 }
 addEventListener("scroll", buddyTick, { passive: true }); buddyTick();
+
+// Подсветка активного пункта меню
+const navLinks = [...document.querySelectorAll('.nav a:not(.btn)')];
+const secs = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ("IntersectionObserver" in window) {
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(s => so.observe(s));
+}

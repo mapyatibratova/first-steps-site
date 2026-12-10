@@ -331,3 +331,18 @@ a.contact:hover{transform:translateY(-6px)}
   .buddy__cat{width:84px}.buddy__bubble{font-size:14px;max-width:170px;margin-right:50px}.buddy__x{right:34px}
   .hero__sub{padding:12px 18px}
 }
+
+/* ===== Верхнее меню в виде кнопок ===== */
+.nav{gap:10px}
+.nav a:not(.btn){display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;background:var(--blush);color:var(--rose);font-weight:800;font-size:16px;box-shadow:0 4px 0 #F6B8CD,0 8px 16px rgba(216,70,122,.15);transition:transform .15s,box-shadow .15s,background .2s,color .2s}
+.nav a:not(.btn):hover{background:var(--pink);color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 var(--rose),0 12px 20px rgba(216,70,122,.25)}
+.nav a:not(.btn):active{transform:translateY(3px);box-shadow:0 1px 0 #F6B8CD}
+.nav a:not(.btn).active{background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--rose),0 8px 16px rgba(216,70,122,.25)}
+.nav .btn{margin-left:6px;box-shadow:0 4px 0 var(--rose),0 8px 16px rgba(216,70,122,.25)}
+.nav .btn:hover{box-shadow:0 6px 0 #8f2a4d,0 12px 20px rgba(216,70,122,.3)}
+@media (max-width:1180px){.nav a:not(.btn){padding:10px 14px;font-size:15px}}
+@media (max-width:900px){
+  .nav{gap:12px}
+  .nav a:not(.btn){justify-content:center;padding:15px 20px;font-size:18px;border-bottom:0}
+  .nav .btn{margin:6px 0 0;justify-content:center}
+}
