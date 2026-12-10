@@ -9,41 +9,29 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- Спрайт котов и элементов -->
+<!-- Спрайт -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="cat" viewBox="0 0 200 200">
-      <path d="M150 150c28-6 38-34 22-52" fill="none" stroke="var(--fur)" stroke-width="16" stroke-linecap="round"/>
-      <ellipse cx="100" cy="150" rx="52" ry="42" fill="var(--fur)"/>
-      <ellipse cx="100" cy="158" rx="30" ry="30" fill="var(--belly)"/>
-      <ellipse cx="78" cy="188" rx="15" ry="9" fill="var(--fur)"/>
-      <ellipse cx="122" cy="188" rx="15" ry="9" fill="var(--fur)"/>
-      <path d="M48 62 52 18c0-4 4-6 8-3l34 22z" fill="var(--fur)" stroke="var(--fur)" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M152 62 148 18c0-4-4-6-8-3l-34 22z" fill="var(--fur)" stroke="var(--fur)" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M58 48 58 30l16 11z" fill="var(--ear)"/>
-      <path d="M142 48 142 30l-16 11z" fill="var(--ear)"/>
-      <ellipse cx="100" cy="86" rx="58" ry="50" fill="var(--fur)"/>
-      <ellipse cx="100" cy="102" rx="28" ry="20" fill="var(--belly)"/>
-      <circle cx="76" cy="82" r="6.5" fill="#3A2E33"/><circle cx="124" cy="82" r="6.5" fill="#3A2E33"/>
-      <circle cx="78" cy="79.5" r="2.2" fill="#fff"/><circle cx="126" cy="79.5" r="2.2" fill="#fff"/>
-      <ellipse cx="62" cy="100" rx="9" ry="6" fill="var(--cheek)" opacity=".75"/>
-      <ellipse cx="138" cy="100" rx="9" ry="6" fill="var(--cheek)" opacity=".75"/>
-      <path d="M94 95h12l-6 7z" fill="#E85A8B"/>
-      <path d="M100 102v4M100 106c-4 5-11 5-14 1M100 106c4 5 11 5 14 1" fill="none" stroke="#3A2E33" stroke-width="2.4" stroke-linecap="round"/>
-    </symbol>
     <symbol id="paw" viewBox="0 0 48 48">
-      <ellipse cx="24" cy="31" rx="11" ry="9" fill="currentColor"/>
-      <ellipse cx="10" cy="19" rx="5" ry="6.5" fill="currentColor" transform="rotate(-20 10 19)"/>
-      <ellipse cx="20" cy="10" rx="5" ry="6.5" fill="currentColor" transform="rotate(-6 20 10)"/>
-      <ellipse cx="30" cy="10" rx="5" ry="6.5" fill="currentColor" transform="rotate(6 30 10)"/>
-      <ellipse cx="39" cy="19" rx="5" ry="6.5" fill="currentColor" transform="rotate(20 39 19)"/>
+      <ellipse cx="24" cy="31" rx="12" ry="10" fill="currentColor"/>
+      <ellipse cx="9" cy="21" rx="5.2" ry="6.8" fill="currentColor" transform="rotate(-24 9 21)"/>
+      <ellipse cx="19" cy="10.5" rx="5.2" ry="7" fill="currentColor" transform="rotate(-8 19 10.5)"/>
+      <ellipse cx="31" cy="10.5" rx="5.2" ry="7" fill="currentColor" transform="rotate(8 31 10.5)"/>
+      <ellipse cx="40" cy="21" rx="5.2" ry="6.8" fill="currentColor" transform="rotate(24 40 21)"/>
     </symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></symbol>
+    <symbol id="cap" viewBox="0 0 48 48"><path d="M24 10 4 19l20 9 20-9z M12 24v9c0 3 6 6 12 6s12-3 12-6v-9 M44 19v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 48 48"><path d="M24 40C8 29 6 20 8.5 14.5 11 9 18 8 22 12.5c1 1 1.5 2 2 3 .5-1 1-2 2-3C30 8 37 9 39.500 14.500 42 20 40 29 24 40z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="route" viewBox="0 0 48 48"><path d="M8 38h10V26h10V14h12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 8l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="38" r="3" fill="currentColor"/></symbol>
+    <symbol id="screen" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 41h16M24 34v7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 17v10l9-5z" fill="currentColor"/></symbol>
+    <symbol id="face" viewBox="0 0 48 48"><path d="M9 20 8 6l11 7c3-1 7-1 10 0l11-7-1 14c2 3 3 6 3 9 0 8-8 13-18 13S6 37 6 29c0-3 1-6 3-9z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="18" cy="28" r="2" fill="currentColor"/><circle cx="30" cy="28" r="2" fill="currentColor"/><path d="M21 34c2 2 4 2 6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
@@ -53,14 +41,15 @@
   <div class="wrap header__in">
     <a class="logo" href="#top" aria-label="First Steps — на главную">
       <svg class="logo__paw" aria-hidden="true"><use href="#paw"/></svg>
-      <span>First Steps</span>
+      <span>First<br>Steps</span>
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
-      <a href="#for-whom">Кому подойдёт</a>
-      <a href="#lessons">Как проходят уроки</a>
+      <a href="#for-whom">О школе</a>
+      <a href="#lessons">Программа</a>
+      <a href="#why">Преимущества</a>
       <a href="#prices">Тарифы</a>
-      <a href="#faq">Вопросы</a>
-      <a class="btn btn--sm" href="#signup">2 бесплатных урока</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn--sm nav__cta" href="#signup">Записаться <svg class="ico"><use href="#arrow"/></svg></a>
     </nav>
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
@@ -70,32 +59,42 @@
 
 <!-- 1. HERO -->
 <section class="hero">
+  <i class="blob blob--tr" aria-hidden="true"></i>
+  <i class="blob blob--bc" aria-hidden="true"></i>
+  <i class="blob blob--br" aria-hidden="true"></i>
+  <svg class="deco deco--bl" aria-hidden="true"><use href="#paw"/></svg>
+  <svg class="deco deco--brp" aria-hidden="true"><use href="#paw"/></svg>
+  <svg class="deco deco--sparks s1" viewBox="0 0 60 40" aria-hidden="true"><path d="M6 34 24 18M26 30 52 24" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+
   <div class="wrap hero__in">
     <div class="hero__text">
-      <p class="eyebrow">Английский для первых шагов</p>
-      <h1>Начните спокойно — без страха и давления</h1>
-      <p class="lead">Онлайн-школа английского для начинающих. Два бесплатных вводных урока и личный мини-план — вы просто знакомитесь с форматом и с нами.</p>
+      <h1>Английский для первых шагов</h1>
+      <p class="hero__sub">Начните спокойно, без страха и давления</p>
+      <p class="hero__small">Два бесплатных вводных урока и личный мини-план — вы просто знакомитесь с форматом и с нами.</p>
       <div class="hero__cta">
-        <a class="btn btn--lg" href="#signup">Записаться на 2 бесплатных урока <svg class="ico"><use href="#paw"/></svg></a>
-        <a class="btn btn--ghost btn--lg" href="#lessons">Как проходят уроки</a>
+        <a class="btn btn--xl" href="#signup"><span>Записаться на 2 бесплатных урока</span><svg class="ico"><use href="#arrow"/></svg></a>
+        <a class="btn btn--ghost btn--xl" href="#lessons"><span>Как проходят уроки</span><svg class="ico ico--play"><use href="#play"/></svg></a>
       </div>
-      <p class="note">Запись занимает 1–2 минуты</p>
-      <ul class="chips">
-        <li><svg class="ico"><use href="#check"/></svg>Помощь с подключением</li>
-        <li><svg class="ico"><use href="#check"/></svg>Понятный формат</li>
-        <li><svg class="ico"><use href="#check"/></svg>Без давления</li>
-      </ul>
     </div>
-    <div class="hero__art" aria-hidden="true">
-      <div class="blob"></div>
-      <svg class="cat cat--big" style="--fur:#fff;--belly:#FCE7EF;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
-      <div class="bubble bubble--a">Hello!</div>
-      <div class="bubble bubble--b">Первый шаг — самый важный</div>
-      <svg class="trail t1"><use href="#paw"/></svg>
-      <svg class="trail t2"><use href="#paw"/></svg>
-      <svg class="trail t3"><use href="#paw"/></svg>
-      <svg class="trail t4"><use href="#paw"/></svg>
+    <div class="hero__art">
+      <div class="bubble"><span>You<br>can do it!</span><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 2 10.500 3.500 7.500 5 4.500 9 4 11 6.500l1 1.200 1-1.200c2-2.500 6-2 7.500 1 1.500 3-.5 7.500-8.500 13.500z" fill="currentColor"/></svg></div>
+      <img class="hero__cat" src="assets/cat-hero.webp" width="620" height="679" alt="Весёлый рыжий котёнок в розовой толстовке с рюкзаком делает шаг вперёд">
+      <svg class="trail p1" aria-hidden="true"><use href="#paw"/></svg>
+      <svg class="trail p2" aria-hidden="true"><use href="#paw"/></svg>
+      <svg class="trail p3" aria-hidden="true"><use href="#paw"/></svg>
+      <svg class="trail p4" aria-hidden="true"><use href="#paw"/></svg>
+      <svg class="trail p5" aria-hidden="true"><use href="#paw"/></svg>
+      <svg class="trail-arrow" viewBox="0 0 80 50" aria-hidden="true"><path d="M40 4 76 46H54V46H26V46H4z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>
     </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="feats">
+      <li><svg viewBox="0 0 48 48"><use href="#cap"/></svg><span>Для начинающих и тех, кто только начинает</span></li>
+      <li><svg viewBox="0 0 48 48"><use href="#heart"/></svg><span>Дружелюбный и поддерживающий формат</span></li>
+      <li><svg viewBox="0 0 48 48"><use href="#route"/></svg><span>Понятный план и маршрут обучения</span></li>
+      <li><svg viewBox="0 0 48 48"><use href="#screen"/></svg><span>Помощь с подключением к онлайн-урокам</span></li>
+    </ul>
   </div>
 </section>
 
@@ -106,17 +105,17 @@
     <p class="section__lead">Школа создана для тех, кто только начинает — или давно собирался, но откладывал.</p>
     <div class="grid3">
       <article class="card">
-        <div class="card__ico"><svg viewBox="0 0 48 48"><path d="M10 38V16l14-8 14 8v22M19 38V26h10v12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <div class="card__ico"><svg viewBox="0 0 48 48"><use href="#cap"/></svg></div>
         <h3>Начинаете с нуля</h3>
         <p>Не знаете, с чего начать, или помните только школьные фразы. Подберём спокойный старт с вашего уровня.</p>
       </article>
       <article class="card">
-        <div class="card__ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 28c2 4 12 4 14 0M18 19v2M30 19v2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="card__ico"><svg viewBox="0 0 48 48"><use href="#heart"/></svg></div>
         <h3>Боитесь начать</h3>
         <p>Страшно говорить, ошибаться или включать камеру? Никто не будет оценивать или торопить. Камеру можно включить, когда будете готовы.</p>
       </article>
       <article class="card">
-        <div class="card__ico"><svg viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="23" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 40h16M24 34v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="card__ico"><svg viewBox="0 0 48 48"><use href="#screen"/></svg></div>
         <h3>Привыкли к очным занятиям</h3>
         <p>Сомневаетесь, что онлайн — это удобно? Мы поможем подключиться и проведём первый урок так, чтобы он ощущался живым.</p>
       </article>
@@ -128,16 +127,17 @@
 <section class="section section--tight">
   <div class="wrap">
     <div class="offer">
-      <svg class="cat cat--offer" aria-hidden="true" style="--fur:#CDBFC4;--belly:#F4ECEF;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
+      <i class="offer__blob" aria-hidden="true"></i>
+      <img class="offer__cat" src="assets/cat-flag.webp" width="360" height="374" alt="Котёнок с розовым флажком" >
       <div class="offer__body">
-        <p class="eyebrow eyebrow--light">Знакомство бесплатно</p>
+        <p class="eyebrow">Знакомство бесплатно</p>
         <h2>2 бесплатных вводных урока и личный мини-план</h2>
         <ul class="ticks">
           <li><svg class="ico"><use href="#check"/></svg><span><b>2 занятия по 30 минут</b> — познакомимся, обсудим цели, попробуем говорить.</span></li>
           <li><svg class="ico"><use href="#check"/></svg><span><b>Личный мини-план</b> на 4–8 занятий — понятный маршрут от первых шагов.</span></li>
           <li><svg class="ico"><use href="#check"/></svg><span><b>Без обязательства покупки</b> — решение за вами, после обоих уроков.</span></li>
         </ul>
-        <a class="btn btn--white btn--lg" href="#signup">Записаться на 2 бесплатных урока</a>
+        <a class="btn btn--white btn--lg" href="#signup"><span>Записаться на 2 бесплатных урока</span><svg class="ico"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -173,13 +173,13 @@
     </ol>
 
     <div class="connect">
-      <svg class="cat cat--connect" aria-hidden="true" style="--fur:#F2C9A4;--belly:#FFF3E6;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
+      <img class="connect__cat" src="assets/cat-laptop.webp" width="420" height="280" alt="Котёнок в наушниках у ноутбука" >
       <div>
         <h3>Как подключиться — три простых шага</h3>
         <ol class="mini">
-          <li><b>1.</b> Получаете ссылку и короткую инструкцию после записи.</li>
-          <li><b>2.</b> Открываете ссылку в назначенное время — ничего устанавливать заранее не нужно.</li>
-          <li><b>3.</b> Включаете камеру по желанию. Если что-то не получится, подскажем.</li>
+          <li><b>1</b><span>Получаете ссылку и короткую инструкцию после записи.</span></li>
+          <li><b>2</b><span>Открываете ссылку в назначенное время — ничего устанавливать заранее не нужно.</span></li>
+          <li><b>3</b><span>Включаете камеру по желанию. Если что-то не получится, подскажем.</span></li>
         </ol>
       </div>
     </div>
@@ -188,14 +188,15 @@
 
 <!-- 5. ОТЛИЧИЯ -->
 <section class="section section--blush" id="why">
+  <svg class="deco deco--why" aria-hidden="true"><use href="#paw"/></svg>
   <div class="wrap">
     <h2>Чем First Steps отличается</h2>
     <p class="section__lead">Мы не соревнуемся в цене — мы заботимся о том, чтобы первый опыт получился хорошим.</p>
     <div class="grid4">
-      <article class="card card--flat"><svg class="card__paw"><use href="#paw"/></svg><h3>Забота о новичке</h3><p>Спокойный онбординг: знакомимся, объясняем формат и не торопим.</p></article>
-      <article class="card card--flat"><svg class="card__paw"><use href="#paw"/></svg><h3>Понятный маршрут</h3><p>Единая система вместо набора случайных уроков: цель, план, домашние задания, обратная связь.</p></article>
-      <article class="card card--flat"><svg class="card__paw"><use href="#paw"/></svg><h3>Помощь с онлайном</h3><p>Подскажем, как подключиться, и поддержим, если вы раньше учились только очно.</p></article>
-      <article class="card card--flat"><svg class="card__paw"><use href="#paw"/></svg><h3>Прозрачные условия</h3><p>Цены и состав — на сайте. Правила переноса и возврата сообщаем до оплаты.</p></article>
+      <article class="card card--glass"><svg class="card__paw"><use href="#paw"/></svg><h3>Забота о новичке</h3><p>Спокойный онбординг: знакомимся, объясняем формат и не торопим.</p></article>
+      <article class="card card--glass"><svg class="card__paw"><use href="#paw"/></svg><h3>Понятный маршрут</h3><p>Единая система вместо набора случайных уроков: цель, план, домашние задания, обратная связь.</p></article>
+      <article class="card card--glass"><svg class="card__paw"><use href="#paw"/></svg><h3>Помощь с онлайном</h3><p>Подскажем, как подключиться, и поддержим, если вы раньше учились только очно.</p></article>
+      <article class="card card--glass"><svg class="card__paw"><use href="#paw"/></svg><h3>Прозрачные условия</h3><p>Цены и состав — на сайте. Правила переноса и возврата сообщаем до оплаты.</p></article>
     </div>
   </div>
 </section>
@@ -207,7 +208,6 @@
     <p class="section__lead">Начните с бесплатных уроков, а затем выберите формат, который подойдёт вам.</p>
 
     <div class="plan plan--free">
-      <svg class="cat cat--plan" aria-hidden="true" style="--fur:#F6B8CD;--belly:#FFF3F7;--ear:#fff;--cheek:#E85A8B"><use href="#cat"/></svg>
       <div class="plan__body">
         <span class="tag">Старт знакомства</span>
         <h3>Два вводных урока</h3>
@@ -215,8 +215,9 @@
       </div>
       <div class="plan__side">
         <div class="price">0 ₽</div>
-        <a class="btn" href="#signup">Записаться</a>
+        <a class="btn" href="#signup"><span>Записаться</span><svg class="ico"><use href="#arrow"/></svg></a>
       </div>
+      <svg class="plan__paw" aria-hidden="true"><use href="#paw"/></svg>
     </div>
 
     <h3 class="sub">Индивидуальные занятия</h3>
@@ -245,7 +246,6 @@
 
     <h3 class="sub">Групповой формат</h3>
     <div class="plan plan--group">
-      <svg class="cat cat--plan" aria-hidden="true" style="--fur:#F2C9A4;--belly:#FFF3E6;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
       <div class="plan__body">
         <h3>Курс «Первые шаги»</h3>
         <p>8 групповых занятий по 60 минут, материалы и домашние задания.</p>
@@ -266,15 +266,18 @@
 
 <!-- 7. ЧТО БУДЕТ ПОСЛЕ ЗАПИСИ -->
 <section class="section section--blush">
-  <div class="wrap">
-    <h2>Что будет после записи</h2>
-    <p class="section__lead">Путь от заявки до первого урока — четыре понятных шага.</p>
-    <ol class="journey">
-      <li><svg class="ico"><use href="#paw"/></svg><h3>Заявка</h3><p>Оставляете имя и контакт — это 1–2 минуты.</p></li>
-      <li><svg class="ico"><use href="#paw"/></svg><h3>Ссылка</h3><p>Получаете ссылку на урок и инструкцию по подключению.</p></li>
-      <li><svg class="ico"><use href="#paw"/></svg><h3>Два урока</h3><p>Знакомитесь с форматом и пробуете говорить.</p></li>
-      <li><svg class="ico"><use href="#paw"/></svg><h3>Мини-план</h3><p>Получаете личный план и решаете, что делать дальше.</p></li>
-    </ol>
+  <div class="wrap journey-wrap">
+    <img class="journey__cat" src="assets/cat-notebook.webp" width="300" height="274" alt="Котёнок в очках с блокнотом и карандашом" >
+    <div>
+      <h2>Что будет после записи</h2>
+      <p class="section__lead">Путь от заявки до первого урока — четыре понятных шага.</p>
+      <ol class="journey">
+        <li><span>1</span><h3>Заявка</h3><p>Оставляете имя и контакт — это 1–2 минуты.</p></li>
+        <li><span>2</span><h3>Ссылка</h3><p>Получаете ссылку на урок и инструкцию по подключению.</p></li>
+        <li><span>3</span><h3>Два урока</h3><p>Знакомитесь с форматом и пробуете говорить.</p></li>
+        <li><span>4</span><h3>Мини-план</h3><p>Получаете личный план и решаете, что делать дальше.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -296,12 +299,13 @@
 
 <!-- 9. ФИНАЛЬНЫЙ CTA + ФОРМА -->
 <section class="section final" id="signup">
+  <i class="final__blob" aria-hidden="true"></i>
   <div class="wrap final__in">
     <div class="final__text">
-      <svg class="cat cat--final" aria-hidden="true" style="--fur:#fff;--belly:#FCE7EF;--ear:#F6A9C3;--cheek:#E85A8B"><use href="#cat"/></svg>
       <h2>Сделайте первый шаг</h2>
       <p>Оставьте имя и контакт — пришлём ссылку на первый урок и инструкцию по подключению.</p>
-      <p class="note note--light">Запись занимает 1–2 минуты. Два урока бесплатны, без обязательства покупки.</p>
+      <p class="note">Запись занимает 1–2 минуты. Два урока бесплатны, без обязательства покупки.</p>
+      <img class="final__cat" src="assets/cat-hero.webp" width="300" height="329" alt="" >
     </div>
 
     <form class="form" id="form" novalidate>
@@ -328,7 +332,7 @@
       </div>
       <label class="agree"><input type="checkbox" id="agree" required><span>Согласен(на) на обработку контактных данных для связи по записи</span></label>
       <p class="err" id="agree-err" role="alert"></p>
-      <button class="btn btn--lg btn--block" type="submit" id="submit">Записаться на 2 бесплатных урока</button>
+      <button class="btn btn--xl btn--block" type="submit" id="submit">Записаться на 2 бесплатных урока</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -338,7 +342,7 @@
 
 <footer class="footer">
   <div class="wrap footer__in">
-    <a class="logo logo--light" href="#top"><svg class="logo__paw" aria-hidden="true"><use href="#paw"/></svg><span>First Steps</span></a>
+    <a class="logo logo--light" href="#top"><svg class="logo__paw" aria-hidden="true"><use href="#paw"/></svg><span>First<br>Steps</span></a>
     <p class="hand">твои первые шаги в английском</p>
     <p class="legal">Информация на сайте не является публичной офертой. Итоговые условия, цены, правила переноса и возврата подтверждаются перед оплатой.</p>
   </div>
