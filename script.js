@@ -110,3 +110,16 @@ if ("IntersectionObserver" in window) {
   }), { rootMargin: '-40% 0px -55% 0px' });
   secs.forEach(s => so.observe(s));
 }
+
+(function(){
+  var b=document.getElementById('video-play'),box=document.getElementById('video-box');
+  if(!b||!box)return;
+  b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.id+'?autoplay=1&rel=0';
+    f.title='Английский с нуля. Урок 1';
+    f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    box.replaceChildren(f);
+  });
+})();
