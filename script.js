@@ -72,3 +72,23 @@ form.addEventListener("submit", async e => {
     submit.disabled = false; submit.textContent = label;
   }
 });
+
+// Появление блоков при прокрутке
+const revealEls = document.querySelectorAll(".card,.step,.deal,.plan--card,.contact,.journey li,details,.connect,.terms,.feats li,.offer");
+revealEls.forEach(el => el.classList.add("reveal"));
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  revealEls.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; io.observe(el); });
+} else { revealEls.forEach(el => el.classList.add("in")); }
+
+// Котёнок-помощник: выглядывает после прокрутки и исчезает у формы
+const buddy = document.getElementById("buddy");
+let buddyClosed = false;
+document.getElementById("buddy-x").addEventListener("click", () => { buddyClosed = true; buddy.classList.remove("show"); });
+buddy.hidden = false;
+const signup = document.getElementById("signup");
+function buddyTick() {
+  const nearForm = signup.getBoundingClientRect().top < innerHeight * .6;
+  buddy.classList.toggle("show", !buddyClosed && scrollY > 600 && !nearForm);
+}
+addEventListener("scroll", buddyTick, { passive: true }); buddyTick();
