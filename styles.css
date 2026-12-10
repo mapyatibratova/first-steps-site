@@ -346,3 +346,12 @@ a.contact:hover{transform:translateY(-6px)}
   .nav a:not(.btn){justify-content:center;padding:15px 20px;font-size:18px;border-bottom:0}
   .nav .btn{margin:6px 0 0;justify-content:center}
 }
+
+/* Антиспам-ловушка и экран успеха */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form[hidden],.success[hidden]{display:none}
+.success{background:#fff;color:var(--ink);border-radius:36px;padding:clamp(28px,4vw,48px);box-shadow:0 30px 70px rgba(91,42,64,.35);text-align:center;display:grid;justify-items:center;gap:10px;outline:none}
+.success img{width:170px;height:auto;animation:wave 2.2s ease-in-out infinite}
+.success h3{font-size:clamp(26px,3vw,34px);color:var(--pink)}
+.success p{color:var(--grey)}
+.success__sub{font-weight:800;color:var(--rose)!important}

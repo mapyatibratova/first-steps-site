@@ -1,5 +1,6 @@
-// Адрес для приёма заявок. Пока пуст — форма работает в тестовом режиме и ничего не отправляет.
-// Чтобы получать заявки: создайте форму на formspree.io и вставьте адрес вида "https://formspree.io/f/xxxxxxxx".
+// Адрес веб-приложения Google Apps Script (заканчивается на /exec).
+// Пока пуст — форма работает в тестовом режиме и ничего не отправляет.
+// Инструкция: docs/google-sheets-setup.md
 const FORM_ENDPOINT = "";
 
 // Меню
@@ -52,17 +53,24 @@ form.addEventListener("submit", async e => {
   status.className = "status"; status.textContent = "";
   if (!validate()) return;
   submit.disabled = true; const label = submit.textContent; submit.textContent = "Отправляем…";
-  const data = { name: form.name.value.trim(), channel: form.channel.value, contact: contact.value.trim(), goal: form.goal.value.trim(), source: location.search || "direct" };
+  const params = new URLSearchParams(location.search);
+  const utm = ["utm_source", "utm_medium", "utm_campaign", "utm_content"].map(k => params.get(k) ? k + "=" + params.get(k) : "").filter(Boolean).join("&");
+  const data = {
+    name: form.name.value.trim(), channel: form.channel.value, contact: contact.value.trim(),
+    goal: form.goal.value.trim(), website: form.website.value,
+    source: utm || document.referrer || "direct", page: location.origin + location.pathname
+  };
   try {
     if (!FORM_ENDPOINT) {
       await new Promise(r => setTimeout(r, 600));
       status.className = "status warn";
       status.textContent = "Тестовый режим: приём заявок ещё не подключён, данные никуда не отправлены.";
     } else {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
-      if (!res.ok) throw new Error("bad status");
-      status.className = "status ok";
-      status.textContent = "✓ Заявка отправлена. Ссылка и инструкция придут на указанный контакт.";
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams(data).toString() });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "bad response");
+      form.hidden = true;
+      const ok = document.getElementById("success"); ok.hidden = false; ok.focus();
       form.reset();
     }
   } catch (err) {
