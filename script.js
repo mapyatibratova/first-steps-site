@@ -166,3 +166,118 @@ if ("IntersectionObserver" in window) {
   });
   var cur=g.querySelector('.is-today');if(cur)cur.click();
 })();
+
+// Отзывы
+// Опубликованные отзывы показываются в блоке «Отзывы учеников».
+// Пустой список — на сайте видна заглушка «Пока отзывов нет». Новые отзывы приходят
+// в лист «Отзывы» Google-таблицы, после проверки перенесите их сюда:
+// { name: 'Анна', rating: 5, text: 'Сначала боялась говорить…' }
+const REVIEWS = [];
+
+(function(){
+  const list = document.getElementById('reviews-list');
+  if (!list) return;
+  const empty = document.getElementById('reviews-empty');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  if (REVIEWS.length) {
+    if (empty) empty.hidden = true;
+    list.innerHTML = REVIEWS.map(r => {
+      const rating = Math.min(5, Math.max(1, parseInt(r.rating, 10) || 5));
+      const stars = '<span class="on" aria-hidden="true">' + '★'.repeat(rating) + '</span>' +
+                    '<span class="off" aria-hidden="true">' + '★'.repeat(5 - rating) + '</span>';
+      return '<article class="review">' +
+        '<p class="review__stars" aria-label="Оценка ' + rating + ' из 5">' + stars + '</p>' +
+        '<p class="review__text">' + esc(r.text) + '</p>' +
+        '<p class="review__author">' + esc(r.name) + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  const modal = document.getElementById('review-modal');
+  const openBtn = document.getElementById('review-open');
+  const form = document.getElementById('review-form');
+  if (!modal || !openBtn || !form) return;
+
+  const statusEl = document.getElementById('review-status');
+  const submitBtn = document.getElementById('review-submit');
+  let lastFocus = null;
+
+  const setErr = (id, msg) => {
+    const el = document.getElementById(id + '-err'); if (!el) return;
+    el.textContent = msg;
+    const f = document.getElementById(id);
+    if (f && f.closest('.field')) f.closest('.field').classList.toggle('invalid', !!msg);
+  };
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('no-scroll');
+    statusEl.className = 'status'; statusEl.textContent = '';
+    document.getElementById('reviewer').focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // Ошибку убираем, как только человек начал править поле.
+  document.getElementById('reviewer').addEventListener('input', () => setErr('reviewer', ''));
+  document.getElementById('reviewtext').addEventListener('input', () => setErr('reviewtext', ''));
+  document.getElementById('review-agree').addEventListener('change', () => { document.getElementById('review-agree-err').textContent = ''; });
+
+  openBtn.addEventListener('click', openModal);
+  modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  modal.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...modal.querySelectorAll('button, input, textarea, a[href]')].filter(el => !el.disabled && el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    statusEl.className = 'status'; statusEl.textContent = '';
+    const name = document.getElementById('reviewer').value.trim();
+    const text = document.getElementById('reviewtext').value.trim();
+    let ok = true;
+    setErr('reviewer', ''); setErr('reviewtext', '');
+    document.getElementById('review-agree-err').textContent = '';
+    if (name.length < 2) { setErr('reviewer', 'Напишите, пожалуйста, как вас подписать'); ok = false; }
+    if (text.length < 20) { setErr('reviewtext', 'Расскажите чуть подробнее — хотя бы 20 символов'); ok = false; }
+    if (!document.getElementById('review-agree').checked) { document.getElementById('review-agree-err').textContent = 'Нужно согласие на публикацию отзыва'; ok = false; }
+    if (!ok) return;
+
+    submitBtn.disabled = true;
+    const label = submitBtn.textContent;
+    submitBtn.textContent = 'Отправляем…';
+    const data = {
+      kind: 'review', name: name, rating: form.rating.value, text: text,
+      website: form.website.value, page: location.origin + location.pathname
+    };
+    try {
+      if (!FORM_ENDPOINT) {
+        await new Promise(r => setTimeout(r, 600));
+        statusEl.className = 'status warn';
+        statusEl.textContent = 'Тестовый режим: приём отзывов ещё не подключён, отзыв никуда не отправлен.';
+      } else {
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: new URLSearchParams(data).toString() });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || 'bad response');
+        statusEl.className = 'status ok';
+        statusEl.textContent = 'Спасибо! Отзыв отправлен — опубликуем его после проверки.';
+        form.reset();
+      }
+    } catch (err) {
+      statusEl.className = 'status bad';
+      statusEl.textContent = 'Не получилось отправить отзыв. Попробуйте ещё раз чуть позже.';
+    } finally {
+      submitBtn.disabled = false; submitBtn.textContent = label;
+    }
+  });
+})();

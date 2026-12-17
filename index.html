@@ -263,6 +263,20 @@
   </div>
 </section>
 
+<!-- ОТЗЫВЫ -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <h2>Отзывы учеников</h2>
+    <p class="section__lead">Как проходили занятия и что получилось — словами тех, кто уже учился. Если вы занимались в First Steps, расскажите свою историю: это поможет тем, кто только выбирает школу.</p>
+    <div class="reviews" id="reviews-list" aria-live="polite"></div>
+    <div class="reviews__empty" id="reviews-empty">
+      <img src="assets/cat-notebook.webp" width="140" height="140" alt="">
+      <p><b>Пока отзывов нет.</b> Здесь появятся истории учеников — можно начать с вашей.</p>
+    </div>
+    <p class="reviews__cta"><button class="btn btn--lg" type="button" id="review-open">Оставить отзыв</button></p>
+  </div>
+</section>
+
 <!-- 5. ОТЛИЧИЯ -->
 <section class="section section--blush" id="why">
   <svg class="deco deco--why" aria-hidden="true"><use href="#paw"/></svg>
@@ -506,6 +520,43 @@
   <a class="buddy__bubble" href="#signup">Первое занятие — <b>бесплатно!</b> Записаться</a>
   <img src="assets/cat-flag.webp" width="120" height="155" alt="" class="buddy__cat">
 </aside>
+
+<!-- ОКНО ОТЗЫВА -->
+<div class="modal" id="review-modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <button class="modal__x" type="button" data-close aria-label="Закрыть окно отзыва">×</button>
+    <h3 id="review-modal-title">Оставить отзыв</h3>
+    <p class="modal__lead">Расскажите, как проходили занятия. Отзыв появится на сайте после проверки.</p>
+    <form class="form form--review" id="review-form" novalidate>
+      <div class="field">
+        <label for="reviewer">Как вас подписать</label>
+        <input id="reviewer" name="reviewer" type="text" autocomplete="name" placeholder="Например, Анна" required>
+        <p class="err" id="reviewer-err" role="alert"></p>
+      </div>
+      <fieldset class="field">
+        <legend>Оценка</legend>
+        <div class="rate">
+          <input type="radio" id="rate-5" name="rating" value="5" checked><label for="rate-5"><span aria-hidden="true">★</span><span class="sr-only">5 из 5</span></label>
+          <input type="radio" id="rate-4" name="rating" value="4"><label for="rate-4"><span aria-hidden="true">★</span><span class="sr-only">4 из 5</span></label>
+          <input type="radio" id="rate-3" name="rating" value="3"><label for="rate-3"><span aria-hidden="true">★</span><span class="sr-only">3 из 5</span></label>
+          <input type="radio" id="rate-2" name="rating" value="2"><label for="rate-2"><span aria-hidden="true">★</span><span class="sr-only">2 из 5</span></label>
+          <input type="radio" id="rate-1" name="rating" value="1"><label for="rate-1"><span aria-hidden="true">★</span><span class="sr-only">1 из 5</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="reviewtext">Ваш отзыв</label>
+        <textarea id="reviewtext" name="reviewtext" rows="5" placeholder="Что понравилось, как проходили уроки, что изменилось…" required></textarea>
+        <p class="err" id="reviewtext-err" role="alert"></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="agree"><input type="checkbox" id="review-agree" required><span>Согласен(на) на публикацию отзыва на сайте</span></label>
+      <p class="err" id="review-agree-err" role="alert"></p>
+      <button class="btn btn--block" type="submit" id="review-submit">Отправить отзыв</button>
+      <p class="status" id="review-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
 
 <button class="snowtoggle" id="snowtoggle" type="button" aria-pressed="true" title="Снег вкл/выкл">Снег</button>
 <canvas id="snow" aria-hidden="true"></canvas>
